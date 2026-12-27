@@ -261,7 +261,10 @@ try {
   const ogBytes = Buffer.from(await og.arrayBuffer())
   assert.equal(ogBytes.readUInt32BE(16), 1200)
   assert.equal(ogBytes.readUInt32BE(20), 630)
-  uploadedPaths.push(`${organizationId}/previews/${token}/og2-r${report.publication.version}.png`)
+  uploadedPaths.push(
+    `${organizationId}/previews/${token}/og2-r${report.publication.version}.png`,
+    `${organizationId}/previews/${token}/pdf1-r${report.publication.version}.pdf`,
+  )
   const publication = await fetch(`${origin}/api/public/${token}`)
   assert.equal(publication.status, 200)
   const publicData = (await publication.json()) as {

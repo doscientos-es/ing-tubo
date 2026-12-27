@@ -1,7 +1,7 @@
 import geistFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?inline'
-import { chromium } from 'playwright'
 
 import { ogStyles, renderOgMarkup } from '../../domain/og-markup'
+import { withBrowser } from './browser'
 import { config } from './config'
 import { bucket, readAttachment } from './files'
 import { readPublication } from './publication'
@@ -40,8 +40,7 @@ export async function publicationOgImage(token: string) {
   const data = photo
     ? `data:${photo.mime};base64,${Buffer.from(await readAttachment(ctx, photo)).toString('base64')}`
     : ''
-  const browser = await chromium.launch({ headless: true })
-  try {
+  const png = await withBrowser(async (browser) => {
     const page = await browser.newPage({
       viewport: { width: 1200, height: 630 },
       deviceScaleFactor: 1,
@@ -57,13 +56,9 @@ export async function publicationOgImage(token: string) {
         Array.from(document.images).map((image) => image.decode().catch(() => undefined)),
       ),
     )
-    const png = await page.screenshot({ type: 'png', animations: 'disabled' })
-    if (!ctx.test && ctx.db)
-      await ctx.db.storage
-        .from(bucket)
-        .upload(path, png, { contentType: 'image/png', upsert: false })
-    return respond(new Uint8Array(png))
-  } finally {
-    await browser.close()
-  }
+    return page.screenshot({ type: 'png', animations: 'disabled' })
+  })
+  if (!ctx.test && ctx.db)
+    await ctx.db.storage.from(bucket).upload(path, png, { contentType: 'image/png', upsert: false })
+  return respond(new Uint8Array(png))
 }

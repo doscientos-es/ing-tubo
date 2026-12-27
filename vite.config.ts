@@ -35,7 +35,10 @@ export default defineConfig({
         },
       },
     }),
-    nitro({ preset: 'node-server' }),
+    nitro({
+      preset: 'node-server',
+      plugins: ['./src/features/reports/infrastructure/server/worker-plugin.ts'],
+    }),
     react(),
   ],
   resolve: {
