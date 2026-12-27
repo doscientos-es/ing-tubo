@@ -3,7 +3,7 @@ import { CheckCircle2, CircleDashed, Database, Files, FilePenLine } from 'lucide
 import { useSession } from '@/shared/lib/session'
 
 export function SettingsPage() {
-  const { config, email, role } = useSession()
+  const { config, email } = useSession()
   const items = [
     {
       title: 'Datos',
@@ -56,9 +56,6 @@ export function SettingsPage() {
       <section className="settings-surface account-settings">
         <h2>Tu cuenta</h2>
         <p>{email}</p>
-        <p className="help-text">
-          {{ owner: 'Propietario', editor: 'Editor', reviewer: 'Revisor', reader: 'Lector' }[role]}
-        </p>
       </section>
     </main>
   )

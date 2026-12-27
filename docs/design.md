@@ -1,5 +1,6 @@
 # Criterios de interfaz
 
+- Uso principal individual: José Antonio prepara, revisa y comparte sus informes. La gestión de trabajadores, invitaciones y roles queda para una fase posterior; el flujo actual no necesita configurar un equipo.
 - Identidad tipográfica con Geist, sin isotipo y con un único acento verde.
 - Una acción principal por pantalla, encabezados compactos y navegación móvil con cuatro destinos claros.
 - Formularios a todo el ancho útil en móvil, sin sumar rellenos del shell y tarjetas anidadas. Campos opcionales mediante disclosure.
