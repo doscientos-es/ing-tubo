@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkspaceRouteImport } from './routes/_workspace'
+import { Route as HealthRouteImport } from './routes/health'
 import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as WorkspaceIndexRouteImport } from './routes/_workspace.index'
 import { Route as WorkspaceAjustesRouteImport } from './routes/_workspace.ajustes'
@@ -28,6 +29,11 @@ import { Route as ApiPublicTokenRouteImport } from './routes/api.public.$token'
 
 const WorkspaceRoute = WorkspaceRouteImport.update({
   id: '/_workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecuperarRoute = RecuperarRouteImport.update({
@@ -109,6 +115,7 @@ const ApiPublicTokenRoute = ApiPublicTokenRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof WorkspaceIndexRoute
+  '/health': typeof HealthRoute
   '/recuperar': typeof RecuperarRoute
   '/ajustes': typeof WorkspaceAjustesRoute
   '/archivos': typeof WorkspaceArchivosRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRoutesByTo {
+  '/health': typeof HealthRoute
   '/recuperar': typeof RecuperarRoute
   '/ajustes': typeof WorkspaceAjustesRoute
   '/archivos': typeof WorkspaceArchivosRoute
@@ -144,6 +152,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_workspace': typeof WorkspaceRouteWithChildren
+  '/health': typeof HealthRoute
   '/recuperar': typeof RecuperarRoute
   '/_workspace/ajustes': typeof WorkspaceAjustesRoute
   '/_workspace/archivos': typeof WorkspaceArchivosRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/health'
     | '/recuperar'
     | '/ajustes'
     | '/archivos'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/api/public/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/health'
     | '/recuperar'
     | '/ajustes'
     | '/archivos'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_workspace'
+    | '/health'
     | '/recuperar'
     | '/_workspace/ajustes'
     | '/_workspace/archivos'
@@ -217,6 +229,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   WorkspaceRoute: typeof WorkspaceRouteWithChildren
+  HealthRoute: typeof HealthRoute
   RecuperarRoute: typeof RecuperarRoute
   ApiConfigRoute: typeof ApiConfigRoute
   ApiMeRoute: typeof ApiMeRoute
@@ -235,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof WorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recuperar': {
@@ -369,6 +389,7 @@ const WorkspaceRouteWithChildren = WorkspaceRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   WorkspaceRoute: WorkspaceRouteWithChildren,
+  HealthRoute: HealthRoute,
   RecuperarRoute: RecuperarRoute,
   ApiConfigRoute: ApiConfigRoute,
   ApiMeRoute: ApiMeRoute,

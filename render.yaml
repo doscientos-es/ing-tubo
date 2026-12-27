@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ing-tubo
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    branch: main
+    numInstances: 1
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ORIGIN
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: gpt-5.4-mini
+      - key: AI_IMAGE_DRIVER_MODEL
+        value: gpt-6.3-astra
+      - key: AI_IMAGE_MODEL
+        value: gpt-image-2.5-sunburst
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false

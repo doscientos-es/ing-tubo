@@ -2,9 +2,22 @@
 
 ## Procesos
 
-La aplicación Node sirve la interfaz y las API. El proceso `pnpm worker` atiende la cola de generación. Ambos deben usar la misma base de datos, claves y modelo. Reiniciar un proceso tras cambiar secretos: no basta con actualizar el archivo de entorno de un proceso ya iniciado.
+En producción, un único contenedor sirve la interfaz y las API y atiende la cola de generación (`ING_TUBO_WORKER=1`). En desarrollo, la cola la atiende `pnpm worker`. Si se separan los procesos, ambos deben usar la misma base de datos, claves y modelo. Reiniciar tras cambiar secretos: no basta con actualizar el archivo de entorno de un proceso ya iniciado.
 
-La exportación de PDF requiere Chromium instalado mediante Playwright. Los archivos del informe se recuperan desde Storage durante la exportación y no necesitan volumen persistente local.
+Un despliegue o reinicio puede interrumpir una generación en curso. El trabajo se recupera tras cinco minutos sin actividad y conserva los apartados finalizados.
+
+La exportación de PDF requiere Chromium instalado mediante Playwright. Se abre un solo navegador a la vez y las demás solicitudes esperan su turno. Los archivos del informe se recuperan desde Storage durante la exportación y no necesitan volumen persistente local.
+
+El PDF publicado se guarda por publicación y revisión en una ruta privada de Storage, y las descargas siguientes lo reutilizan. El PDF del borrador se genera siempre. Al cambiar el diseño del documento, incrementa el prefijo `pdf1` en `pdf.ts` para no servir copias anteriores.
+
+## Render
+
+1. Crea el servicio desde `render.yaml` (Blueprint) e introduce las variables que solicita. `APP_ORIGIN` es la URL pública exacta.
+2. Añade esa URL y su redirección `/recuperar` en Supabase Auth.
+3. Aplica las migraciones pendientes en Supabase antes de desplegar código que las necesite: el despliegue no las ejecuta.
+4. Para volver a una versión anterior, usa Rollback en el panel de Render. No revierte la base de datos.
+
+Vigila la memoria al exportar informes con muchas fotografías y sube de plan si el servicio se reinicia por falta de memoria.
 
 ## Supabase
 
@@ -52,4 +65,4 @@ Las imágenes se almacenan por publicación y revisión en una ruta privada de S
 
 ## Antes de habilitar un dominio
 
-Configura HTTPS, `APP_ORIGIN`, las redirecciones de Auth, el correo, los dos procesos y Chromium. Ejecuta las comprobaciones del README en un entorno de prueba con las mismas características. Mantén separados los secretos de desarrollo y producción.
+Configura HTTPS, `APP_ORIGIN`, las redirecciones de Auth, el correo, el procesamiento de la cola y Chromium. Ejecuta las comprobaciones del README en un entorno de prueba con las mismas características. Mantén separados los secretos de desarrollo y producción.

@@ -24,3 +24,23 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: docker build -t ing-tubo .
+      - run: docker run -d --name app --memory 512m -p 3000:3000 ing-tubo
+      - run: curl --fail --retry 15 --retry-delay 1 --retry-all-errors http://localhost:3000/health
+      - run: docker logs app 2>&1 | grep 'ING-TUBO worker ready'
+      - name: Render a PDF with the bundled Chromium
+        run: >-
+          docker exec -w /app/.output/server app node --input-type=module -e
+          "import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          const page = await browser.newPage();
+          await page.setContent('<h1>ING-TUBO</h1>');
+          const pdf = await page.pdf();
+          await browser.close();
+          if (pdf.subarray(0, 5).toString() !== '%PDF-') process.exit(1);"

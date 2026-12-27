@@ -78,15 +78,14 @@ Con `VERIFY_AI=1` comprueba la redacción real y con `VERIFY_IMAGE=1` la generac
 
 ## Ejecución en servidor
 
+El [`Dockerfile`](Dockerfile) genera una única imagen con la aplicación, el worker y Chromium. [`render.yaml`](render.yaml) la describe como un solo servicio de Render, que se despliega desde `main` cuando pasa el CI. `/health` indica que el servidor responde; no comprueba Supabase ni los proveedores.
+
 ```sh
-pnpm build
-pnpm exec playwright install --with-deps chromium
-pnpm start
-# Segundo proceso, con las mismas variables de servidor:
-pnpm worker
+docker build -t ing-tubo .
+docker run --env-file .env.local -p 3000:3000 ing-tubo
 ```
 
-El resultado de TanStack Start/Nitro se ejecuta en Node desde `.output/server/index.mjs`. El alojamiento necesita Chromium y sus dependencias para exportar PDF; el worker necesita las dependencias de desarrollo que incluyen `tsx`, o un paso de compilación propio. No se requiere disco persistente para expedientes. Configura HTTPS, las variables de entorno y las redirecciones de Auth antes de habilitar un dominio público.
+La imagen activa `ING_TUBO_WORKER=1` para procesar la cola dentro del servidor web. Para separar los procesos, deja esa variable vacía y ejecuta `pnpm worker` aparte. Todas las variables se leen al arrancar, por lo que la misma imagen sirve para cualquier entorno. No se requiere disco persistente para expedientes. Configura HTTPS, las variables de entorno y las redirecciones de Auth antes de habilitar un dominio público.
 
 ## Arquitectura y alcance
 
