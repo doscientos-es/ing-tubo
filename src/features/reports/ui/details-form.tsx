@@ -80,7 +80,7 @@ export function DetailsForm({
       <div className="details-layout">
         <div className="details-fields">
           <FieldSet className="form-section" disabled={pending}>
-            <FieldLegend>Datos de la obra</FieldLegend>
+            <FieldLegend className="sr-only">Datos de la obra</FieldLegend>
             <div className="form-grid">
               <TextField
                 label="Nombre de la obra"
@@ -127,7 +127,6 @@ export function DetailsForm({
             <TextareaField
               label="Descripción de la intervención"
               placeholder="Describe el trabajo, el uso del andamio y las particularidades de la obra…"
-              description="Base para la redacción con IA."
               id="details-description"
               value={draft.description}
               onChange={update('description')}

@@ -765,9 +765,6 @@ progress::-webkit-progress-value {
   color: var(--muted-foreground);
   margin-top: 4px;
 }
-.optional-fields {
-  border-bottom: 1px solid var(--border);
-}
 .optional-trigger {
   display: flex;
   align-items: center;
@@ -814,7 +811,6 @@ progress::-webkit-progress-value {
   padding: 12px 0 24px;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--border);
   border-radius: 0;
   margin: 0;
   display: flex;
@@ -908,7 +904,7 @@ progress::-webkit-progress-value {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-top: 10px;
 }
 .report-title-meta > span:first-child {
   font-size: 11px;

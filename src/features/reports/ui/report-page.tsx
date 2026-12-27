@@ -86,11 +86,11 @@ export function ReportPage({ id, view }: { id: string; view: ReportView }) {
         </Link>
         <div className="report-title-row">
           <div>
+            <h1>{report.details.title}</h1>
             <div className="report-title-meta">
               <span>{report.details.reference}</span>
               <StatusBadge report={report} />
             </div>
-            <h1>{report.details.title}</h1>
             <p>
               {report.details.client} <span>·</span> {report.details.location}
             </p>
