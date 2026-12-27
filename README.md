@@ -1,51 +1,98 @@
-# Demo de documentación técnica
+# ING-TUBO
 
-Prototipo local para enseñar una biblioteca de documentos técnicos y el recorrido **biblioteca → vista previa → edición**. Usa expedientes ficticios. No llama a un modelo de IA, no calcula estructuras y no está conectado a servicios externos.
+Espacio de trabajo para preparar informes técnicos con IA a partir de la descripción de una obra, planos, fotografías y documentación aportada.
 
-## Arrancar
+El informe es un documento estructurado que se consulta y edita en la web. Cada apartado puede regenerarse o corregirse por separado. Una versión revisada se comparte mediante un enlace y se exporta como PDF A4, sin convertir el PDF en la fuente de información.
 
-Requiere Node.js 22.18.0 o superior y pnpm 9.15.2 o superior.
+## Funcionalidades
 
-```powershell
-pnpm install
+- Biblioteca con búsqueda, filtros y estado de revisión.
+- Expedientes con datos de obra, archivos originales y fotografías asignadas a apartados.
+- Plantilla configurable y versionada: títulos, orden, instrucciones y disposición.
+- Extracción de fuentes y redacción por apartados con OpenAI y respuestas estructuradas.
+- Generación de imágenes con la información de la obra, indicaciones opcionales, foto base y planos de referencia. Los originales se conservan.
+- Editor de párrafos, listas y tablas, referencias de origen y pendientes de revisión.
+- Publicación de una instantánea independiente del borrador; enlaces revocables y descarga PDF.
+- Envío del enlace y la descarga PDF por correo mediante Resend, con historial e idempotencia.
+- Acceso por organización y roles de propietario, editor, revisor y lector.
+- Navegación móvil, búsqueda global y formularios accesibles con los componentes de Doscientos.
+
+## Stack
+
+React y TypeScript, TanStack Start/Router/Query, Vite, Node.js, Supabase Auth/Postgres/Storage, AI SDK con OpenAI y Playwright para PDF. Componentes y contratos compartidos de `@doscientos/ui`, Auth, Files y Configs.
+
+Los datos se guardan en Supabase y los originales en un bucket privado. No existe almacenamiento de expedientes en JSON locales ni un modo de demostración en producción. Las claves de servidor se utilizan exclusivamente en el backend y en el worker.
+
+## Desarrollo
+
+Requiere Node.js 22.18 o superior y pnpm 9.15.2.
+
+```sh
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+pnpm exec playwright install chromium
 pnpm dev
 ```
 
-Vite muestra la dirección local. Para enseñar el flujo:
+Configura las variables de `.env.local` antes de abrir `http://localhost:3000`. En otra terminal inicia el procesador de generación:
 
-1. La entrada abre una cuadrícula de documentos ficticios. Busca por referencia, título o emplazamiento; haz clic en una tarjeta para abrirla.
-2. En la vista previa se muestran portada, memoria de muestra, ficha y comprobaciones profesionales pendientes.
-3. **Editar** abre un editor por bloques. Cambia el título o el contenido, añade texto, títulos o viñetas y vuelve a la vista previa.
-4. **PDF** abre el diálogo de impresión del navegador para guardar las dos páginas de muestra como PDF.
-
-Las ediciones se guardan en `localStorage` de este navegador para que el historial se mantenga al volver a cargar. **Restablecer datos del sitio** desde las herramientas del navegador vuelve a las fichas sintéticas originales.
-
-## Estructura
-
-- `src/features/document-library/domain`: documento, bloques y búsqueda pura.
-- `src/features/document-library/application`: contrato del repositorio, estado compartido y hooks de lectura.
-- `src/features/document-library/infrastructure`: datos sintéticos y adaptador local de demostración.
-- `src/features/document-library/ui/library`: biblioteca, tarjetas y acción de impresión.
-- `src/features/document-library/ui/preview`: preview y componentes de página A4 reutilizables.
-- `src/features/document-library/ui/editor`: editor, barra de bloques y controles de bloque.
-- `src/routes`: ruta raíz, biblioteca, vista previa y edición mediante TanStack Router.
-
-La UI usa `@doscientos/ui`; el proyecto usa `@doscientos/configs`, Tailwind v4, Oxlint y Oxfmt.
-
-## Calidad
-
-```powershell
-pnpm format
-pnpm quality
-pnpm build
+```sh
+pnpm worker
 ```
 
-## Límites
+El servidor atiende la aplicación y las API. El worker reclama trabajos persistidos en Postgres, conserva el progreso por apartados y detecta cambios concurrentes antes de guardar. Mantén ambos procesos en ejecución para generar con IA.
 
-- Los tres expedientes son datos sintéticos; no se copian empresas, firmas, planos ni información de los PDFs recibidos.
-- `localStorage` es estado de demostración del navegador, no persistencia compartida ni almacenamiento seguro de expedientes reales.
-- La impresión incluye dos páginas de ejemplo y depende del diálogo del navegador; no es un generador profesional de documentos multipágina.
-- Los bloques editables son texto local. La demo no lee fuentes, adjuntos, planos ni fotografías y no usa IA.
-- Los estados de revisión son de interfaz. No hay aprobaciones, firma, visado, cálculo resistente ni validez legal.
+## Configuración
 
-Lee [el brief de demo](./DEMO_BRIEF.md) y [el mapa de evolución](./docs/demo-to-production.md) antes de ampliar el alcance.
+Consulta [`.env.example`](.env.example). `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` son públicas; `SUPABASE_SECRET_KEY` y `OPENAI_API_KEY` son secretos de servidor. Se admite `SUPABASE_SERVICE_ROLE_KEY` como alternativa a la primera. No uses prefijos `VITE_` para secretos.
+
+`AI_MODEL` selecciona el modelo de redacción y extracción; la configuración de referencia usa `gpt-5.4-mini`. La generación visual utiliza `AI_IMAGE_DRIVER_MODEL=gpt-6.3-astra` y `AI_IMAGE_MODEL=gpt-image-2.5-sunburst`, mediante Responses e image generation. El worker conserva el identificador de respuesta para recuperar una generación interrumpida. `APP_ORIGIN` debe coincidir con la URL pública exacta de la aplicación. No se necesita `APP_MODE` ni un directorio de datos local.
+
+Para enviar correos, configura `RESEND_API_KEY` y `RESEND_FROM_EMAIL` con una dirección de un dominio verificado en Resend. Son variables de servidor. Sin ellas se mantienen disponibles copiar el enlace y descargar PDF. No se realizan envíos al provisionar usuarios ni al publicar: enviar es una acción explícita desde Compartir.
+
+1. Aplica en orden las migraciones de [`supabase/migrations`](supabase/migrations) a un proyecto Supabase independiente. Crean las tablas, las políticas RLS, los procedimientos de revisión/publicación y el bucket privado `report-files`.
+2. Crea la organización y su pertenencia activa en `organizations` y `memberships`. El script `scripts/bootstrap-owner.ts` prepara un propietario en la organización ya existente; revisa sus requisitos antes de ejecutarlo.
+3. Configura la URL del sitio y la redirección `/recuperar` en Supabase Auth, junto con el proveedor de correo del entorno. El acceso es para usuarios provisionados, sin registro público.
+4. El propietario puede configurar la plantilla inicial desde la aplicación. Cada informe conserva la versión con la que se creó.
+
+## Verificación
+
+```sh
+pnpm quality
+pnpm build
+pnpm test:e2e
+```
+
+Los tests de dominio y de Postgres utilizan Vitest y PGlite. Playwright prueba edición, revisión, publicación, aislamiento de la versión publicada, PDF, revocación y navegación móvil con un adaptador en memoria exclusivo de pruebas.
+
+También existe una comprobación contra un entorno Supabase configurado:
+
+```sh
+node --env-file=.env.local --import tsx scripts/verify-connected.ts
+```
+
+Con `VERIFY_AI=1` comprueba la redacción real y con `VERIFY_IMAGE=1` la generación visual con foto base y PDF, con el consumo correspondiente de OpenAI. Crea organizaciones y cuentas temporales de prueba y elimina únicamente esos recursos al terminar. No debe ejecutarse concurrentemente con un worker que pueda reclamar sus trabajos de prueba. Los correos se comprueban con el adaptador de pruebas; este script no envía mensajes a terceros.
+
+## Ejecución en servidor
+
+```sh
+pnpm build
+pnpm exec playwright install --with-deps chromium
+pnpm start
+# Segundo proceso, con las mismas variables de servidor:
+pnpm worker
+```
+
+El resultado de TanStack Start/Nitro se ejecuta en Node desde `.output/server/index.mjs`. El alojamiento necesita Chromium y sus dependencias para exportar PDF; el worker necesita las dependencias de desarrollo que incluyen `tsx`, o un paso de compilación propio. No se requiere disco persistente para expedientes. Configura HTTPS, las variables de entorno y las redirecciones de Auth antes de habilitar un dominio público.
+
+## Arquitectura y alcance
+
+[`ADR-001-stack-y-marca.md`](ADR-001-stack-y-marca.md) describe las decisiones. [`docs/implementation-status.md`](docs/implementation-status.md) recoge los flujos y límites operativos, y [`docs/operations.md`](docs/operations.md) explica la operación del servicio.
+
+La aplicación organiza y redacta documentación: no sustituye los cálculos, las inspecciones ni la aprobación del profesional responsable. Los datos ausentes se señalan para revisión. La publicación exige completar los apartados requeridos, resolver sus pendientes e indicar al técnico responsable.
+
+## Procedencia y licencia
+
+Desarrollado por Doscientos para ING-TUBO, a partir de la base de [Andamio Studio](https://github.com/doscientos-es/andamio-studio). El repositorio es público para consulta; no se concede una licencia de uso o redistribución por el mero hecho de estar publicado. Los paquetes compartidos conservan sus propias condiciones.
+
+La tipografía Geist se sirve desde la propia aplicación. Su licencia SIL Open Font License está en [`docs/GEIST-LICENSE.txt`](docs/GEIST-LICENSE.txt).

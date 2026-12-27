@@ -1,21 +1,27 @@
-# ADR-001: stack y base visual de la demo
+# ADR-001: documento estructurado, web y servicios
 
-## Estado
+Estado: aceptado.
 
-Aceptado para el prototipo local; revisar al confirmar el flujo de producción.
+## Documento como fuente
 
-## Decisión
+El informe se representa con datos tipados y validados: datos de obra, plantilla, apartados, párrafos, listas, tablas y archivos. La IA devuelve datos estructurados, nunca HTML o CSS. Un renderer propio escapa el texto y compone tanto la web como el PDF. Corregir un apartado no exige reconstruir un PDF almacenado.
 
-- Usar React, Vite, TanStack Router, Tailwind v4, @doscientos/ui y @doscientos/configs.
-- No añadir servidor, auth, Supabase, proveedor de IA, PWA, billing ni integración de firma.
-- Componer el shell y la UI de dominio en la app; reutilizar primitivos publicados desde Doscientos.
-- Usar base visual temporal hueso/blanco y verde apagado, sin logo ni tipografía remota.
-- Mantener las páginas de documento como HTML imprimible para la demostración; no prometer edición completa de maquetación.
+Cada guardado incrementa la revisión con comparación de versión en Postgres. La publicación crea una instantánea independiente: los cambios posteriores del borrador permanecen privados hasta volver a publicar. Los archivos internos no se incorporan a esa instantánea. Los enlaces se pueden revocar.
 
-## Motivo
+## Aplicación
 
-El objetivo actual es validar experiencia, campos, fuentes y revisión con una persona usuaria. Las integraciones y retención documental dependen de decisiones pendientes. El prototipo debe arrancar localmente, sin credenciales ni red, y mantener una posible ruta de evolución en la arquitectura de features.
+TanStack Start sobre Node mantiene en un solo proyecto el frontend React y las API. TanStack Query gestiona las consultas y Router la navegación. Vite compila la aplicación; Vitest ejecuta las pruebas de dominio. Son herramientas complementarias.
 
-## Revisión al avanzar
+Se reutilizan los paquetes UI, Auth, Files y Configs de Doscientos. La interfaz se compone con un shell de trabajo, navegación agrupada, búsqueda global, tablas, formularios y diálogos accesibles. La identidad visual combina superficies neutras y verde sobrio, con una composición editorial para el documento.
 
-Cambiar esta decisión si el usuario necesita documentos Word editables, editor de maquetación, acceso multiusuario, conservación documental, extracción de planos o una fuente normativa conectada.
+## Servicios
+
+Supabase gestiona autenticación, filas por organización y originales en Storage privado. Las políticas RLS aplican el acceso por pertenencia y rol. Las operaciones privilegiadas se ejecutan en servidor; los secretos no pasan al navegador. No existe persistencia documental local alternativa.
+
+La generación utiliza OpenAI mediante AI SDK. Un worker separado reclama trabajos en Postgres y conserva extracción y resultados parciales. La revisión de versión protege frente a sobrescrituras cuando alguien edita durante una generación.
+
+Playwright y Chromium producen el PDF desde el mismo modelo documental. Esto requiere un entorno Node con las dependencias del navegador y permite controlar el formato A4 sin usar el PDF como base de edición.
+
+## Alcance inicial
+
+Una plantilla configurable y versionada, sin catálogo masivo ni editor libre de maquetación. Los informes existentes conservan su propia estructura. No se incorporan cálculos resistentes, firma, visado ni una fuente normativa automática. La revisión técnica sigue siendo explícita.

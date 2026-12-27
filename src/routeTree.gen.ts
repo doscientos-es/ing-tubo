@@ -9,189 +9,364 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as DocumentsDocumentIdRouteImport } from './routes/documents.$documentId'
-import { Route as DocumentsNewRouteImport } from './routes/documents.new'
-import { Route as PlantillasCierreRouteImport } from './routes/plantillas.cierre'
-import { Route as PlantillasInicioRouteImport } from './routes/plantillas.inicio'
-import { Route as DocumentsDocumentIdIndexRouteImport } from './routes/documents.$documentId.index'
-import { Route as DocumentsDocumentIdEditRouteImport } from './routes/documents.$documentId.edit'
+import { Route as WorkspaceRouteImport } from './routes/_workspace'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as WorkspaceIndexRouteImport } from './routes/_workspace.index'
+import { Route as WorkspaceAjustesRouteImport } from './routes/_workspace.ajustes'
+import { Route as WorkspaceArchivosRouteImport } from './routes/_workspace.archivos'
+import { Route as WorkspacePlantillaRouteImport } from './routes/_workspace.plantilla'
+import { Route as ApiConfigRouteImport } from './routes/api.config'
+import { Route as ApiMeRouteImport } from './routes/api.me'
+import { Route as ApiUploadRouteImport } from './routes/api.upload'
+import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
+import { Route as InformeTokenRouteImport } from './routes/informe.$token'
+import { Route as WorkspaceInformesReportIdRouteImport } from './routes/_workspace.informes.$reportId'
+import { Route as WorkspaceInformesNuevoRouteImport } from './routes/_workspace.informes.nuevo'
+import { Route as ApiFilesFileIdRouteImport } from './routes/api.files.$fileId'
+import { Route as ApiPublicTokenRouteImport } from './routes/api.public.$token'
 
-const IndexRoute = IndexRouteImport.update({
+const WorkspaceRoute = WorkspaceRouteImport.update({
+  id: '/_workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkspaceIndexRoute = WorkspaceIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceAjustesRoute = WorkspaceAjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspaceArchivosRoute = WorkspaceArchivosRouteImport.update({
+  id: '/archivos',
+  path: '/archivos',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const WorkspacePlantillaRoute = WorkspacePlantillaRouteImport.update({
+  id: '/plantilla',
+  path: '/plantilla',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const ApiConfigRoute = ApiConfigRouteImport.update({
+  id: '/api/config',
+  path: '/api/config',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocumentsDocumentIdRoute = DocumentsDocumentIdRouteImport.update({
-  id: '/documents/$documentId',
-  path: '/documents/$documentId',
+const ApiMeRoute = ApiMeRouteImport.update({
+  id: '/api/me',
+  path: '/api/me',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocumentsNewRoute = DocumentsNewRouteImport.update({
-  id: '/documents/new',
-  path: '/documents/new',
+const ApiUploadRoute = ApiUploadRouteImport.update({
+  id: '/api/upload',
+  path: '/api/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlantillasCierreRoute = PlantillasCierreRouteImport.update({
-  id: '/plantillas/cierre',
-  path: '/plantillas/cierre',
+const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
+  id: '/api/workspace',
+  path: '/api/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlantillasInicioRoute = PlantillasInicioRouteImport.update({
-  id: '/plantillas/inicio',
-  path: '/plantillas/inicio',
+const InformeTokenRoute = InformeTokenRouteImport.update({
+  id: '/informe/$token',
+  path: '/informe/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocumentsDocumentIdIndexRoute =
-  DocumentsDocumentIdIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => DocumentsDocumentIdRoute,
+const WorkspaceInformesReportIdRoute =
+  WorkspaceInformesReportIdRouteImport.update({
+    id: '/informes/$reportId',
+    path: '/informes/$reportId',
+    getParentRoute: () => WorkspaceRoute,
   } as any)
-const DocumentsDocumentIdEditRoute = DocumentsDocumentIdEditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => DocumentsDocumentIdRoute,
+const WorkspaceInformesNuevoRoute = WorkspaceInformesNuevoRouteImport.update({
+  id: '/informes/nuevo',
+  path: '/informes/nuevo',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
+const ApiFilesFileIdRoute = ApiFilesFileIdRouteImport.update({
+  id: '/api/files/$fileId',
+  path: '/api/files/$fileId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTokenRoute = ApiPublicTokenRouteImport.update({
+  id: '/api/public/$token',
+  path: '/api/public/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/documents/$documentId': typeof DocumentsDocumentIdRouteWithChildren
-  '/documents/new': typeof DocumentsNewRoute
-  '/plantillas/cierre': typeof PlantillasCierreRoute
-  '/plantillas/inicio': typeof PlantillasInicioRoute
-  '/documents/$documentId/edit': typeof DocumentsDocumentIdEditRoute
-  '/documents/$documentId/': typeof DocumentsDocumentIdIndexRoute
+  '/': typeof WorkspaceIndexRoute
+  '/recuperar': typeof RecuperarRoute
+  '/ajustes': typeof WorkspaceAjustesRoute
+  '/archivos': typeof WorkspaceArchivosRoute
+  '/plantilla': typeof WorkspacePlantillaRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/me': typeof ApiMeRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/informe/$token': typeof InformeTokenRoute
+  '/informes/$reportId': typeof WorkspaceInformesReportIdRoute
+  '/informes/nuevo': typeof WorkspaceInformesNuevoRoute
+  '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/documents/new': typeof DocumentsNewRoute
-  '/plantillas/cierre': typeof PlantillasCierreRoute
-  '/plantillas/inicio': typeof PlantillasInicioRoute
-  '/documents/$documentId/edit': typeof DocumentsDocumentIdEditRoute
-  '/documents/$documentId': typeof DocumentsDocumentIdIndexRoute
+  '/recuperar': typeof RecuperarRoute
+  '/ajustes': typeof WorkspaceAjustesRoute
+  '/archivos': typeof WorkspaceArchivosRoute
+  '/plantilla': typeof WorkspacePlantillaRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/me': typeof ApiMeRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/informe/$token': typeof InformeTokenRoute
+  '/': typeof WorkspaceIndexRoute
+  '/informes/$reportId': typeof WorkspaceInformesReportIdRoute
+  '/informes/nuevo': typeof WorkspaceInformesNuevoRoute
+  '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/documents/$documentId': typeof DocumentsDocumentIdRouteWithChildren
-  '/documents/new': typeof DocumentsNewRoute
-  '/plantillas/cierre': typeof PlantillasCierreRoute
-  '/plantillas/inicio': typeof PlantillasInicioRoute
-  '/documents/$documentId/edit': typeof DocumentsDocumentIdEditRoute
-  '/documents/$documentId/': typeof DocumentsDocumentIdIndexRoute
+  '/_workspace': typeof WorkspaceRouteWithChildren
+  '/recuperar': typeof RecuperarRoute
+  '/_workspace/ajustes': typeof WorkspaceAjustesRoute
+  '/_workspace/archivos': typeof WorkspaceArchivosRoute
+  '/_workspace/plantilla': typeof WorkspacePlantillaRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/me': typeof ApiMeRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/informe/$token': typeof InformeTokenRoute
+  '/_workspace/': typeof WorkspaceIndexRoute
+  '/_workspace/informes/$reportId': typeof WorkspaceInformesReportIdRoute
+  '/_workspace/informes/nuevo': typeof WorkspaceInformesNuevoRoute
+  '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/documents/$documentId'
-    | '/documents/new'
-    | '/plantillas/cierre'
-    | '/plantillas/inicio'
-    | '/documents/$documentId/edit'
-    | '/documents/$documentId/'
+    | '/recuperar'
+    | '/ajustes'
+    | '/archivos'
+    | '/plantilla'
+    | '/api/config'
+    | '/api/me'
+    | '/api/upload'
+    | '/api/workspace'
+    | '/informe/$token'
+    | '/informes/$reportId'
+    | '/informes/nuevo'
+    | '/api/files/$fileId'
+    | '/api/public/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/recuperar'
+    | '/ajustes'
+    | '/archivos'
+    | '/plantilla'
+    | '/api/config'
+    | '/api/me'
+    | '/api/upload'
+    | '/api/workspace'
+    | '/informe/$token'
     | '/'
-    | '/documents/new'
-    | '/plantillas/cierre'
-    | '/plantillas/inicio'
-    | '/documents/$documentId/edit'
-    | '/documents/$documentId'
+    | '/informes/$reportId'
+    | '/informes/nuevo'
+    | '/api/files/$fileId'
+    | '/api/public/$token'
   id:
     | '__root__'
-    | '/'
-    | '/documents/$documentId'
-    | '/documents/new'
-    | '/plantillas/cierre'
-    | '/plantillas/inicio'
-    | '/documents/$documentId/edit'
-    | '/documents/$documentId/'
+    | '/_workspace'
+    | '/recuperar'
+    | '/_workspace/ajustes'
+    | '/_workspace/archivos'
+    | '/_workspace/plantilla'
+    | '/api/config'
+    | '/api/me'
+    | '/api/upload'
+    | '/api/workspace'
+    | '/informe/$token'
+    | '/_workspace/'
+    | '/_workspace/informes/$reportId'
+    | '/_workspace/informes/nuevo'
+    | '/api/files/$fileId'
+    | '/api/public/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  DocumentsDocumentIdRoute: typeof DocumentsDocumentIdRouteWithChildren
-  DocumentsNewRoute: typeof DocumentsNewRoute
-  PlantillasCierreRoute: typeof PlantillasCierreRoute
-  PlantillasInicioRoute: typeof PlantillasInicioRoute
+  WorkspaceRoute: typeof WorkspaceRouteWithChildren
+  RecuperarRoute: typeof RecuperarRoute
+  ApiConfigRoute: typeof ApiConfigRoute
+  ApiMeRoute: typeof ApiMeRoute
+  ApiUploadRoute: typeof ApiUploadRoute
+  ApiWorkspaceRoute: typeof ApiWorkspaceRoute
+  InformeTokenRoute: typeof InformeTokenRoute
+  ApiFilesFileIdRoute: typeof ApiFilesFileIdRoute
+  ApiPublicTokenRoute: typeof ApiPublicTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_workspace': {
+      id: '/_workspace'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof WorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_workspace/': {
+      id: '/_workspace/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof WorkspaceIndexRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/ajustes': {
+      id: '/_workspace/ajustes'
+      path: '/ajustes'
+      fullPath: '/ajustes'
+      preLoaderRoute: typeof WorkspaceAjustesRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/archivos': {
+      id: '/_workspace/archivos'
+      path: '/archivos'
+      fullPath: '/archivos'
+      preLoaderRoute: typeof WorkspaceArchivosRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/_workspace/plantilla': {
+      id: '/_workspace/plantilla'
+      path: '/plantilla'
+      fullPath: '/plantilla'
+      preLoaderRoute: typeof WorkspacePlantillaRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/api/config': {
+      id: '/api/config'
+      path: '/api/config'
+      fullPath: '/api/config'
+      preLoaderRoute: typeof ApiConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/documents/$documentId': {
-      id: '/documents/$documentId'
-      path: '/documents/$documentId'
-      fullPath: '/documents/$documentId'
-      preLoaderRoute: typeof DocumentsDocumentIdRouteImport
+    '/api/me': {
+      id: '/api/me'
+      path: '/api/me'
+      fullPath: '/api/me'
+      preLoaderRoute: typeof ApiMeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/documents/new': {
-      id: '/documents/new'
-      path: '/documents/new'
-      fullPath: '/documents/new'
-      preLoaderRoute: typeof DocumentsNewRouteImport
+    '/api/upload': {
+      id: '/api/upload'
+      path: '/api/upload'
+      fullPath: '/api/upload'
+      preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/plantillas/cierre': {
-      id: '/plantillas/cierre'
-      path: '/plantillas/cierre'
-      fullPath: '/plantillas/cierre'
-      preLoaderRoute: typeof PlantillasCierreRouteImport
+    '/api/workspace': {
+      id: '/api/workspace'
+      path: '/api/workspace'
+      fullPath: '/api/workspace'
+      preLoaderRoute: typeof ApiWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/plantillas/inicio': {
-      id: '/plantillas/inicio'
-      path: '/plantillas/inicio'
-      fullPath: '/plantillas/inicio'
-      preLoaderRoute: typeof PlantillasInicioRouteImport
+    '/informe/$token': {
+      id: '/informe/$token'
+      path: '/informe/$token'
+      fullPath: '/informe/$token'
+      preLoaderRoute: typeof InformeTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/documents/$documentId/': {
-      id: '/documents/$documentId/'
-      path: '/'
-      fullPath: '/documents/$documentId/'
-      preLoaderRoute: typeof DocumentsDocumentIdIndexRouteImport
-      parentRoute: typeof DocumentsDocumentIdRoute
+    '/_workspace/informes/$reportId': {
+      id: '/_workspace/informes/$reportId'
+      path: '/informes/$reportId'
+      fullPath: '/informes/$reportId'
+      preLoaderRoute: typeof WorkspaceInformesReportIdRouteImport
+      parentRoute: typeof WorkspaceRoute
     }
-    '/documents/$documentId/edit': {
-      id: '/documents/$documentId/edit'
-      path: '/edit'
-      fullPath: '/documents/$documentId/edit'
-      preLoaderRoute: typeof DocumentsDocumentIdEditRouteImport
-      parentRoute: typeof DocumentsDocumentIdRoute
+    '/_workspace/informes/nuevo': {
+      id: '/_workspace/informes/nuevo'
+      path: '/informes/nuevo'
+      fullPath: '/informes/nuevo'
+      preLoaderRoute: typeof WorkspaceInformesNuevoRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/api/files/$fileId': {
+      id: '/api/files/$fileId'
+      path: '/api/files/$fileId'
+      fullPath: '/api/files/$fileId'
+      preLoaderRoute: typeof ApiFilesFileIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/$token': {
+      id: '/api/public/$token'
+      path: '/api/public/$token'
+      fullPath: '/api/public/$token'
+      preLoaderRoute: typeof ApiPublicTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface DocumentsDocumentIdRouteChildren {
-  DocumentsDocumentIdEditRoute: typeof DocumentsDocumentIdEditRoute
-  DocumentsDocumentIdIndexRoute: typeof DocumentsDocumentIdIndexRoute
+interface WorkspaceRouteChildren {
+  WorkspaceAjustesRoute: typeof WorkspaceAjustesRoute
+  WorkspaceArchivosRoute: typeof WorkspaceArchivosRoute
+  WorkspacePlantillaRoute: typeof WorkspacePlantillaRoute
+  WorkspaceIndexRoute: typeof WorkspaceIndexRoute
+  WorkspaceInformesReportIdRoute: typeof WorkspaceInformesReportIdRoute
+  WorkspaceInformesNuevoRoute: typeof WorkspaceInformesNuevoRoute
 }
 
-const DocumentsDocumentIdRouteChildren: DocumentsDocumentIdRouteChildren = {
-  DocumentsDocumentIdEditRoute: DocumentsDocumentIdEditRoute,
-  DocumentsDocumentIdIndexRoute: DocumentsDocumentIdIndexRoute,
+const WorkspaceRouteChildren: WorkspaceRouteChildren = {
+  WorkspaceAjustesRoute: WorkspaceAjustesRoute,
+  WorkspaceArchivosRoute: WorkspaceArchivosRoute,
+  WorkspacePlantillaRoute: WorkspacePlantillaRoute,
+  WorkspaceIndexRoute: WorkspaceIndexRoute,
+  WorkspaceInformesReportIdRoute: WorkspaceInformesReportIdRoute,
+  WorkspaceInformesNuevoRoute: WorkspaceInformesNuevoRoute,
 }
 
-const DocumentsDocumentIdRouteWithChildren =
-  DocumentsDocumentIdRoute._addFileChildren(DocumentsDocumentIdRouteChildren)
+const WorkspaceRouteWithChildren = WorkspaceRoute._addFileChildren(
+  WorkspaceRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DocumentsDocumentIdRoute: DocumentsDocumentIdRouteWithChildren,
-  DocumentsNewRoute: DocumentsNewRoute,
-  PlantillasCierreRoute: PlantillasCierreRoute,
-  PlantillasInicioRoute: PlantillasInicioRoute,
+  WorkspaceRoute: WorkspaceRouteWithChildren,
+  RecuperarRoute: RecuperarRoute,
+  ApiConfigRoute: ApiConfigRoute,
+  ApiMeRoute: ApiMeRoute,
+  ApiUploadRoute: ApiUploadRoute,
+  ApiWorkspaceRoute: ApiWorkspaceRoute,
+  InformeTokenRoute: InformeTokenRoute,
+  ApiFilesFileIdRoute: ApiFilesFileIdRoute,
+  ApiPublicTokenRoute: ApiPublicTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './app/router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

@@ -18,7 +18,7 @@
   "sortImports": true,
   "sortTailwindcss": {
     "functions": ["cn", "clsx"],
-    "stylesheet": "./src/styles.css"
+    "stylesheet": "./src/app/styles.css"
   },
   "tabWidth": 2,
   "trailingComma": "all",

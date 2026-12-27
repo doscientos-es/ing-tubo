@@ -1,5 +1,12 @@
 node_modules/
 dist/
+.output/
+.nitro/
+.tanstack/
+.data/
+supabase/.temp/
+test-results/
+playwright-report/
 *.tsbuildinfo
 
 # Local environment files; keep the documented template.
