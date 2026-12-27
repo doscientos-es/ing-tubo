@@ -209,12 +209,11 @@ export function DetailsForm({
               <h2>Vista previa</h2>
             </div>
             <div className="draft-cover">
-              <span className="draft-cover-brand">ING—TUBO</span>
-              <div className="draft-cover-rule" />
+              <span className="draft-cover-brand">ING-TUBO</span>
+              <h3>{draft.title || 'Nombre de la obra'}</h3>
               <span className="draft-cover-reference">
                 {draft.reference || 'Referencia de obra'}
               </span>
-              <h3>{draft.title || 'Nombre de la obra'}</h3>
               <dl>
                 <div>
                   <dt>Cliente</dt>

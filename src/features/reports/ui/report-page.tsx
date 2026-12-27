@@ -13,7 +13,6 @@ import {
   Mail,
   FileText,
   Paperclip,
-  Sparkles,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -184,7 +183,6 @@ export function ReportPage({ id, view }: { id: string; view: ReportView }) {
       )}
       {running && (
         <output className="generation-status">
-          <Sparkles size={17} aria-hidden />
           <span>
             <strong>
               {running.status === 'queued'
@@ -324,7 +322,7 @@ export function ReportPage({ id, view }: { id: string; view: ReportView }) {
                 {job.status === 'completed' ? (
                   <Check size={17} aria-hidden />
                 ) : (
-                  <Sparkles size={17} aria-hidden />
+                  <FileText size={17} aria-hidden />
                 )}
               </span>
               <div>

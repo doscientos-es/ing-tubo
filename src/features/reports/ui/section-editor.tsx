@@ -8,7 +8,7 @@ import {
   TextareaField,
   UnsavedChangesGuard,
 } from '@doscientos/ui'
-import { Check, ChevronDown, Plus, Save, Sparkles, Trash2 } from 'lucide-react'
+import { Check, ChevronDown, Plus, Save, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import type { ReportSection, Template } from '../domain/report'
@@ -65,7 +65,6 @@ export function SectionEditor({
           isDisabled={!ai || pending}
           onPress={() => setConfirm(true)}
         >
-          <Sparkles size={14} aria-hidden />
           {section ? 'Regenerar' : 'Generar apartado'}
         </Button>
       </header>

@@ -8,7 +8,7 @@ import {
   TextareaField,
 } from '@doscientos/ui'
 import { useMutation } from '@tanstack/react-query'
-import { FileText, Image, Sparkles } from 'lucide-react'
+import { FileText, Image } from 'lucide-react'
 import { useState } from 'react'
 
 import { apiRequest } from '@/shared/lib/client'
@@ -159,22 +159,6 @@ export function ImageStudio({
           </div>
         </div>
         <aside className="image-context-preview" aria-label="Contexto de la imagen">
-          <div className="image-scene" aria-hidden>
-            <div className="scene-building">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="scene-scaffold">
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-          </div>
           <strong>{report.details.title}</strong>
           <dl>
             <div>
@@ -202,7 +186,6 @@ export function ImageStudio({
           isPending={generate.isPending}
           isDisabled={disabled || (!config?.imageAi && !config?.test)}
         >
-          <Sparkles size={15} aria-hidden />
           Generar imagen
         </Button>
       </div>

@@ -14,14 +14,14 @@ export async function publicationMetadata(token: string) {
     title: `${report.details.reference} · ${report.details.title} | ING-TUBO`,
     description: `${report.template.name} · Revisión ${revision}. Consulta el informe y descarga su PDF.`,
     url: `${origin}/informe/${token}`,
-    image: `${origin}/api/og/${token}?v=${revision}`,
+    image: `${origin}/api/og/${token}?v=${revision}&design=2`,
     imageAlt: `${report.details.reference} · ${report.details.title}`,
   }
 }
 export async function publicationOgImage(token: string) {
   const { report, ctx } = await readPublication(token)
   const revision = report.publication?.version ?? report.version
-  const path = `${ctx.organizationId}/previews/${token}/r${revision}.png`
+  const path = `${ctx.organizationId}/previews/${token}/og2-r${revision}.png`
   const respond = (bytes: Uint8Array) =>
     new Response(new Uint8Array(bytes), {
       headers: {

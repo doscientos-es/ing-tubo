@@ -9,7 +9,7 @@ import {
   TabsTrigger,
   TextareaField,
 } from '@doscientos/ui'
-import { FileText, Image, Sparkles, Upload } from 'lucide-react'
+import { FileText, Image, Upload } from 'lucide-react'
 import { useState } from 'react'
 
 import { authorizationHeaders, checkedResponse } from '@/shared/lib/client'
@@ -75,10 +75,7 @@ export function ReportFiles({
             <Upload size={15} aria-hidden />
             Subir archivos
           </TabsTrigger>
-          <TabsTrigger id="generate">
-            <Sparkles size={15} aria-hidden />
-            Generar imagen
-          </TabsTrigger>
+          <TabsTrigger id="generate">Generar imagen</TabsTrigger>
         </TabsList>
         <TabsContent id="upload">
           <FileDropzone
@@ -167,12 +164,7 @@ function FileItem({
       <div className="file-fields">
         <div className="file-title">
           <strong>{file.name}</strong>
-          {file.origin === 'ai' && (
-            <span className="ai-image-badge">
-              <Sparkles size={11} aria-hidden />
-              IA
-            </span>
-          )}
+          {file.origin === 'ai' && <span className="ai-image-badge">IA</span>}
           <span>{(file.size / 1024 / 1024).toFixed(2)} MB</span>
           {url && (
             <a href={url} target="_blank" rel="noreferrer">
@@ -182,7 +174,6 @@ function FileItem({
         </div>
         {file.mime.startsWith('image/') && (
           <Button variant="ghost" size="sm" onPress={onUseAsBase} isDisabled={disabled}>
-            <Sparkles size={13} aria-hidden />
             Usar como base
           </Button>
         )}

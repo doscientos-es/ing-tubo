@@ -1,5 +1,5 @@
 import { Button, SelectField } from '@doscientos/ui'
-import { Check, Circle, FileText, Sparkles } from 'lucide-react'
+import { Check, Circle, FileText } from 'lucide-react'
 
 import type { Report } from '../domain/report'
 
@@ -84,7 +84,6 @@ export function ReportSidebar({
       </div>
       {!report.sections.length && (
         <Button isDisabled={!ai || busy} onPress={onGenerate}>
-          <Sparkles size={15} aria-hidden />
           Generar borrador
         </Button>
       )}

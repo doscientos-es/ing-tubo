@@ -93,10 +93,7 @@ export function WorkspaceLayout() {
             <Brand />
           </Link>
         }
-        groups={[
-          { id: 'documents', label: 'Documentación', items: navigation.slice(0, 2) },
-          { id: 'workspace', label: 'Espacio de trabajo', items: navigation.slice(2) },
-        ]}
+        groups={[{ id: 'workspace', items: navigation }]}
         onSearch={() => setSearchOpen(true)}
         searchLabel="Buscar"
         searchShortcut="Ctrl K"

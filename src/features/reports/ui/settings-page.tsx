@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, Database, Files, Sparkles } from 'lucide-react'
+import { CheckCircle2, CircleDashed, Database, Files, FilePenLine } from 'lucide-react'
 
 import { useSession } from '@/shared/lib/session'
 
@@ -14,7 +14,7 @@ export function SettingsPage() {
     },
     {
       title: 'OpenAI',
-      icon: <Sparkles size={19} aria-hidden />,
+      icon: <FilePenLine size={19} aria-hidden />,
       value: config?.ai ? 'Activada' : 'No disponible',
       detail: 'Generación de contenido',
       ready: config?.ai,

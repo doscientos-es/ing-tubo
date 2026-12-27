@@ -35,15 +35,6 @@ export function LoginPage() {
     <main className="login-page">
       <div className="login-story">
         <Brand />
-        <div>
-          <span className="login-line" />
-          <h1>
-            Tu espacio
-            <br />
-            <em>de informes.</em>
-          </h1>
-        </div>
-        <small>Acceso privado</small>
       </div>
       <AuthCard className="login-form">
         <h2>Acceder</h2>
