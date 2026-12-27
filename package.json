@@ -2,6 +2,26 @@
   "name": "@doscientos-es/ing-tubo",
   "version": "0.1.0",
   "private": true,
+  "description": "Informes técnicos con IA, visualizaciones de obra, enlaces compartidos y exportación PDF para ING-TUBO.",
+  "keywords": [
+    "engineering",
+    "image-generation",
+    "openai",
+    "pdf",
+    "report-builder",
+    "supabase",
+    "tanstack-start"
+  ],
+  "homepage": "https://github.com/doscientos-es/ing-tubo#readme",
+  "bugs": {
+    "url": "https://github.com/doscientos-es/ing-tubo/issues"
+  },
+  "license": "UNLICENSED",
+  "author": "Doscientos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doscientos-es/ing-tubo.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local node_modules/vite/bin/vite.js --port 3000 --host 127.0.0.1",

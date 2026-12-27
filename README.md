@@ -1,5 +1,7 @@
 # ING-TUBO
 
+[![Quality](https://github.com/doscientos-es/ing-tubo/actions/workflows/ci.yml/badge.svg)](https://github.com/doscientos-es/ing-tubo/actions/workflows/ci.yml)
+
 Espacio de trabajo para preparar informes técnicos con IA a partir de la descripción de una obra, planos, fotografías y documentación aportada.
 
 El informe es un documento estructurado que se consulta y edita en la web. Cada apartado puede regenerarse o corregirse por separado. Una versión revisada se comparte mediante un enlace y se exporta como PDF A4, sin convertir el PDF en la fuente de información.
