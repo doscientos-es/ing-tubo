@@ -252,6 +252,16 @@ try {
   ).json()) as Report
   assert(report.publication)
   const token = report.publication.token
+  const sharedHtml = await fetch(`${origin}/informe/${token}`)
+  assert.equal(sharedHtml.status, 200)
+  assert((await sharedHtml.text()).includes('property="og:title"'))
+  const og = await fetch(`${origin}/api/og/${token}`)
+  assert.equal(og.status, 200)
+  assert.equal(og.headers.get('content-type'), 'image/png')
+  const ogBytes = Buffer.from(await og.arrayBuffer())
+  assert.equal(ogBytes.readUInt32BE(16), 1200)
+  assert.equal(ogBytes.readUInt32BE(20), 630)
+  uploadedPaths.push(`${organizationId}/previews/${token}/r${report.publication.version}.png`)
   const publication = await fetch(`${origin}/api/public/${token}`)
   assert.equal(publication.status, 200)
   const publicData = (await publication.json()) as {
@@ -318,6 +328,8 @@ try {
   )
   await api(owner.token, { action: 'revoke', id: report.id, version: report.version })
   assert.equal((await fetch(`${origin}/api/public/${token}`)).status, 404)
+  assert.equal((await fetch(`${origin}/api/og/${token}`)).status, 404)
+  assert.equal((await fetch(`${origin}/informe/${token}`)).status, 404)
   process.stdout.write(
     'PASS connected auth, RLS, stale-write conflict, upload, signed file, publication, PDF, revoke, desktop and mobile\n',
   )

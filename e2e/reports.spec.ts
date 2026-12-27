@@ -1,3 +1,5 @@
+import { writeFile } from 'node:fs/promises'
+
 import { expect, test } from '@playwright/test'
 
 import type { Report } from '../src/features/reports/domain/report'
@@ -60,6 +62,18 @@ test('create, edit, publish, snapshot isolation, PDF and revoke', async ({ page,
   envelope = (await api({ action: 'get', id: report.id })) as { report: Report }
   const token = envelope.report.publication?.token
   expect(token).toBeTruthy()
+  const sharedHtml = await request.get(`/informe/${token}`)
+  expect(sharedHtml.status()).toBe(200)
+  const html = await sharedHtml.text()
+  expect(html).toMatch(/<meta[^>]*property="og:title"[^>]*content="[^"]*Arrieta/)
+  expect(html).toContain(`property="og:image" content="${origin}/api/og/${token}`)
+  expect(html).toContain('name="twitter:card" content="summary_large_image"')
+  const og = await request.get(`/api/og/${token}`)
+  expect(og.headers()['content-type']).toBe('image/png')
+  const png = await og.body()
+  expect(png.readUInt32BE(16)).toBe(1200)
+  expect(png.readUInt32BE(20)).toBe(630)
+  await writeFile(test.info().outputPath('og-preview.png'), png)
   const before = await request.get(`/api/public/${token}`)
   expect(before.ok()).toBeTruthy()
   const snapshot = (await before.json()).report as Report
@@ -80,6 +94,8 @@ test('create, edit, publish, snapshot isolation, PDF and revoke', async ({ page,
   envelope = (await api({ action: 'get', id: report.id })) as { report: Report }
   await api({ action: 'revoke', id: report.id, version: envelope.report.version })
   expect((await request.get(`/api/public/${token}`)).status()).toBe(404)
+  expect((await request.get(`/api/og/${token}`)).status()).toBe(404)
+  expect((await request.get(`/informe/${token}`)).status()).toBe(404)
 })
 test('mobile navigation, search and template editing are reachable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })

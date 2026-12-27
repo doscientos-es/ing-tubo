@@ -15,6 +15,7 @@ El informe es un documento estructurado que se consulta y edita en la web. Cada 
 - Generación de imágenes con la información de la obra, indicaciones opcionales, foto base y planos de referencia. Los originales se conservan.
 - Editor de párrafos, listas y tablas, referencias de origen y pendientes de revisión.
 - Publicación de una instantánea independiente del borrador; enlaces revocables y descarga PDF.
+- Previsualización social propia de cada informe: metadatos en el HTML inicial e imagen OG de 1200 × 630 con portada o fotografía publicada.
 - Envío del enlace y la descarga PDF por correo mediante Resend, con historial e idempotencia.
 - Acceso por organización y roles de propietario, editor, revisor y lector.
 - Navegación móvil, búsqueda global y formularios accesibles con los componentes de Doscientos.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { renderReportMarkup } from './document-markup'
+import { renderOgMarkup } from './og-markup'
 import { createReport, publicationIssues, publicationSnapshot, templateSchema } from './report'
 import { initialTemplate } from './template'
 
@@ -18,13 +19,23 @@ const details = {
 }
 function report() {
   return createReport(
-    details,
+    structuredClone(details),
     initialTemplate,
     '1b9ddbb3-6dd1-4ad9-bda3-81e950224266',
     '2027-01-01T10:00:00Z',
   )
 }
 describe('document lifecycle', () => {
+  it('escapes share previews and excludes internal descriptions and unsafe image URLs', () => {
+    const value = report()
+    value.details.title = '<script>unsafe</script>'
+    value.details.description = 'INTERNAL_CONTEXT_NOT_FOR_PREVIEW'
+    const markup = renderOgMarkup(value, 'javascript:alert(1)')
+    expect(markup).toContain('&lt;script&gt;')
+    expect(markup).not.toContain('<script>')
+    expect(markup).not.toContain('INTERNAL_CONTEXT_NOT_FOR_PREVIEW')
+    expect(markup).not.toContain('javascript:')
+  })
   it('keeps the original template after future changes', () => {
     const value = report()
     const template = structuredClone(initialTemplate)

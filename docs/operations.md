@@ -44,6 +44,12 @@ Añade `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en el servidor. El remitente debe 
 
 El backend exige permiso de publicación y genera las URLs a partir de `APP_ORIGIN`. Guarda el envío en Supabase antes de llamar al proveedor y utiliza una clave de idempotencia estable. Reintentar el mismo envío conserva esa clave. Un fallo sin confirmación se registra como desconocido; no se interpreta como entrega fallida ni se reenvía automáticamente. Después de 23 horas se exige revisar el estado antes de iniciar otro intento.
 
+## Previsualización de enlaces
+
+Cada publicación sirve título, referencia, descripción y etiquetas Open Graph/Twitter en el HTML inicial, sin depender de JavaScript. La imagen PNG se genera a 1200 × 630 con Geist, la revisión publicada y una fotografía compartida o la portada del documento. Los archivos internos no se usan como portada.
+
+Las imágenes se almacenan por publicación y revisión en una ruta privada de Supabase Storage. El endpoint comprueba primero que el enlace siga activo, incluso si la imagen ya está generada. Cambiar la revisión actualiza la URL de imagen y revocar invalida su endpoint. Los servicios externos pueden conservar las previsualizaciones que ya hayan descargado.
+
 ## Antes de habilitar un dominio
 
 Configura HTTPS, `APP_ORIGIN`, las redirecciones de Auth, el correo, los dos procesos y Chromium. Ejecuta las comprobaciones del README en un entorno de prueba con las mismas características. Mantén separados los secretos de desarrollo y producción.

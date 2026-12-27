@@ -23,6 +23,7 @@ import { Route as InformeTokenRouteImport } from './routes/informe.$token'
 import { Route as WorkspaceInformesReportIdRouteImport } from './routes/_workspace.informes.$reportId'
 import { Route as WorkspaceInformesNuevoRouteImport } from './routes/_workspace.informes.nuevo'
 import { Route as ApiFilesFileIdRouteImport } from './routes/api.files.$fileId'
+import { Route as ApiOgTokenRouteImport } from './routes/api.og.$token'
 import { Route as ApiPublicTokenRouteImport } from './routes/api.public.$token'
 
 const WorkspaceRoute = WorkspaceRouteImport.update({
@@ -95,6 +96,11 @@ const ApiFilesFileIdRoute = ApiFilesFileIdRouteImport.update({
   path: '/api/files/$fileId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOgTokenRoute = ApiOgTokenRouteImport.update({
+  id: '/api/og/$token',
+  path: '/api/og/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTokenRoute = ApiPublicTokenRouteImport.update({
   id: '/api/public/$token',
   path: '/api/public/$token',
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/informes/$reportId': typeof WorkspaceInformesReportIdRoute
   '/informes/nuevo': typeof WorkspaceInformesNuevoRoute
   '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/og/$token': typeof ApiOgTokenRoute
   '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRoutesByTo {
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/informes/$reportId': typeof WorkspaceInformesReportIdRoute
   '/informes/nuevo': typeof WorkspaceInformesNuevoRoute
   '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/og/$token': typeof ApiOgTokenRoute
   '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRoutesById {
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/_workspace/informes/$reportId': typeof WorkspaceInformesReportIdRoute
   '/_workspace/informes/nuevo': typeof WorkspaceInformesNuevoRoute
   '/api/files/$fileId': typeof ApiFilesFileIdRoute
+  '/api/og/$token': typeof ApiOgTokenRoute
   '/api/public/$token': typeof ApiPublicTokenRoute
 }
 export interface FileRouteTypes {
@@ -167,6 +176,7 @@ export interface FileRouteTypes {
     | '/informes/$reportId'
     | '/informes/nuevo'
     | '/api/files/$fileId'
+    | '/api/og/$token'
     | '/api/public/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/informes/$reportId'
     | '/informes/nuevo'
     | '/api/files/$fileId'
+    | '/api/og/$token'
     | '/api/public/$token'
   id:
     | '__root__'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/_workspace/informes/$reportId'
     | '/_workspace/informes/nuevo'
     | '/api/files/$fileId'
+    | '/api/og/$token'
     | '/api/public/$token'
   fileRoutesById: FileRoutesById
 }
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   ApiWorkspaceRoute: typeof ApiWorkspaceRoute
   InformeTokenRoute: typeof InformeTokenRoute
   ApiFilesFileIdRoute: typeof ApiFilesFileIdRoute
+  ApiOgTokenRoute: typeof ApiOgTokenRoute
   ApiPublicTokenRoute: typeof ApiPublicTokenRoute
 }
 
@@ -315,6 +328,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFilesFileIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/og/$token': {
+      id: '/api/og/$token'
+      path: '/api/og/$token'
+      fullPath: '/api/og/$token'
+      preLoaderRoute: typeof ApiOgTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/$token': {
       id: '/api/public/$token'
       path: '/api/public/$token'
@@ -356,6 +376,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWorkspaceRoute: ApiWorkspaceRoute,
   InformeTokenRoute: InformeTokenRoute,
   ApiFilesFileIdRoute: ApiFilesFileIdRoute,
+  ApiOgTokenRoute: ApiOgTokenRoute,
   ApiPublicTokenRoute: ApiPublicTokenRoute,
 }
 export const routeTree = rootRouteImport
