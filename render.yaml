@@ -22,7 +22,7 @@ services:
       - key: AI_MODEL
         value: gpt-5.4-mini
       - key: AI_IMAGE_DRIVER_MODEL
-        value: gpt-6.3-astra
+        value: gpt-5.4-mini
       - key: AI_IMAGE_MODEL
         value: gpt-image-2.5-sunburst
       - key: RESEND_API_KEY

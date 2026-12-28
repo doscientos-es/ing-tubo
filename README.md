@@ -49,7 +49,7 @@ El servidor atiende la aplicación y las API. El worker reclama trabajos persist
 
 Consulta [`.env.example`](.env.example). `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` son públicas; `SUPABASE_SECRET_KEY` y `OPENAI_API_KEY` son secretos de servidor. Se admite `SUPABASE_SERVICE_ROLE_KEY` como alternativa a la primera. No uses prefijos `VITE_` para secretos.
 
-`AI_MODEL` selecciona el modelo de redacción y extracción; la configuración de referencia usa `gpt-5.4-mini`. La generación visual utiliza `AI_IMAGE_DRIVER_MODEL=gpt-6.3-astra` y `AI_IMAGE_MODEL=gpt-image-2.5-sunburst`, mediante Responses e image generation. El worker conserva el identificador de respuesta para recuperar una generación interrumpida. `APP_ORIGIN` debe coincidir con la URL pública exacta de la aplicación. No se necesita `APP_MODE` ni un directorio de datos local.
+`AI_MODEL` selecciona el modelo de redacción y extracción; la configuración de referencia usa `gpt-5.4-mini`. La generación visual utiliza `AI_IMAGE_DRIVER_MODEL=gpt-5.4-mini` y `AI_IMAGE_MODEL=gpt-image-2.5-sunburst`, mediante Responses e image generation. El worker conserva el identificador de respuesta para recuperar una generación interrumpida. `APP_ORIGIN` debe coincidir con la URL pública exacta de la aplicación. No se necesita `APP_MODE` ni un directorio de datos local.
 
 Para enviar correos, configura `RESEND_API_KEY` y `RESEND_FROM_EMAIL` con una dirección de un dominio verificado en Resend. Son variables de servidor. Sin ellas se mantienen disponibles copiar el enlace y descargar PDF. No se realizan envíos al provisionar usuarios ni al publicar: enviar es una acción explícita desde Compartir.
 
