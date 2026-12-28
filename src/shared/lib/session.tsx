@@ -6,6 +6,7 @@ import { getAuth, getConfig, type RuntimeConfig } from './client'
 type SessionState = {
   config?: RuntimeConfig
   email: string | null
+  userId: string | null
   loading: boolean
   error: string | null
   role: WorkspaceRole
@@ -13,6 +14,7 @@ type SessionState = {
 }
 const SessionContext = createContext<SessionState>({
   email: null,
+  userId: null,
   loading: true,
   error: null,
   role: 'reader',
@@ -22,6 +24,7 @@ export const useSession = () => useContext(SessionContext)
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Omit<SessionState, 'refresh'>>({
     email: null,
+    userId: null,
     loading: true,
     error: null,
     role: 'reader',
@@ -31,10 +34,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     let active = true
     let unsubscribe: (() => void) | undefined
     let identityRevision = 0
-    async function identify(email: string | null, token: string | null, config: RuntimeConfig) {
+    async function identify(
+      email: string | null,
+      userId: string | null,
+      token: string | null,
+      config: RuntimeConfig,
+    ) {
       const current = ++identityRevision
-      if (!email || !token) {
-        if (active) setState({ config, email: null, role: 'reader', loading: false, error: null })
+      if (!email || !userId || !token) {
+        if (active)
+          setState({
+            config,
+            email: null,
+            userId: null,
+            role: 'reader',
+            loading: false,
+            error: null,
+          })
         return
       }
       try {
@@ -48,12 +64,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           )
         const data = (await response.json()) as { role: string }
         if (active && current === identityRevision)
-          setState({ config, email, role: workspaceRole(data.role), loading: false, error: null })
+          setState({
+            config,
+            email,
+            userId,
+            role: workspaceRole(data.role),
+            loading: false,
+            error: null,
+          })
       } catch (error) {
         if (active && current === identityRevision)
           setState({
             config,
             email: null,
+            userId: null,
             role: 'reader',
             loading: false,
             error: error instanceof Error ? error.message : 'No se pudo comprobar el acceso.',
@@ -65,21 +89,39 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const config = await getConfig()
         if (config.test) {
           if (active)
-            setState({ config, email: 'Ing-Tubo', role: 'owner', loading: false, error: null })
+            setState({
+              config,
+              email: 'Ing-Tubo',
+              userId: 'test-user',
+              role: 'owner',
+              loading: false,
+              error: null,
+            })
           return
         }
         const { auth } = await getAuth()
         const session = await auth.getSession()
-        await identify(session?.user.email ?? null, session?.accessToken ?? null, config)
+        await identify(
+          session?.user.email ?? null,
+          session?.user.id ?? null,
+          session?.accessToken ?? null,
+          config,
+        )
         unsubscribe = auth.onAuthStateChange((next) => {
           queueMicrotask(() => {
-            void identify(next?.user.email ?? null, next?.accessToken ?? null, config)
+            void identify(
+              next?.user.email ?? null,
+              next?.user.id ?? null,
+              next?.accessToken ?? null,
+              config,
+            )
           })
         })
       } catch (error) {
         if (active)
           setState({
             email: null,
+            userId: null,
             role: 'reader',
             loading: false,
             error: error instanceof Error ? error.message : 'No se pudo iniciar el espacio.',
