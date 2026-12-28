@@ -8,9 +8,18 @@ import {
 } from '@doscientos/ui'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
-import { ChevronsUpDown, Files, FileText, LayoutTemplate, LogOut, Settings2 } from 'lucide-react'
+import {
+  ChevronsUpDown,
+  Files,
+  FileText,
+  LayoutTemplate,
+  LogOut,
+  Megaphone,
+  Settings2,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { productUpdates, useProductUpdatesRead } from '@/features/product-updates'
 import { getAuth } from '@/shared/lib/client'
 import { useSession } from '@/shared/lib/session'
 
@@ -19,8 +28,11 @@ import { LoginPage } from './login-page'
 import { WorkspaceSearch } from './workspace-search'
 
 export function WorkspaceLayout() {
-  const { config, loading, email, error, refresh } = useSession()
+  const { config, loading, email, userId, error, refresh } = useSession()
   const location = useRouterState({ select: (state) => state.location })
+  const { unread } = useProductUpdatesRead(productUpdates, 'ing-tubo', userId)
+  const isUpdates =
+    location.pathname === '/ajustes' && (location.search as { tab?: string }).tab === 'novedades'
   const cache = useQueryClient()
   const [searchOpen, setSearchOpen] = useState(false)
   const [logoutError, setLogoutError] = useState<unknown>(null)
@@ -67,7 +79,15 @@ export function WorkspaceLayout() {
       label: 'Ajustes',
       href: '/ajustes',
       icon: <Settings2 aria-hidden />,
-      active: location.pathname === '/ajustes',
+      active: location.pathname === '/ajustes' && !isUpdates,
+    },
+    {
+      id: 'updates',
+      label: unread ? `Novedades (${unread})` : 'Novedades',
+      mobileLabel: 'Novedades',
+      href: '/ajustes?tab=novedades',
+      icon: <Megaphone aria-hidden />,
+      active: isUpdates,
     },
   ]
   async function logout() {
@@ -97,7 +117,7 @@ export function WorkspaceLayout() {
         onSearch={() => setSearchOpen(true)}
         searchLabel="Buscar"
         searchShortcut="Ctrl K"
-        mobileItemIds={['reports', 'files', 'template']}
+        mobileItemIds={['reports', 'files', 'template', 'updates']}
         mobileHeaderActions={
           <AccountMenu compact email={email} test={Boolean(config?.test)} logout={logout} />
         }

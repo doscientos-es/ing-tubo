@@ -98,3 +98,9 @@ La aplicación organiza y redacta documentación: no sustituye los cálculos, la
 Desarrollado por Doscientos para ING-TUBO, a partir de la base de [Andamio Studio](https://github.com/doscientos-es/andamio-studio). El repositorio es público para consulta; no se concede una licencia de uso o redistribución por el mero hecho de estar publicado. Los paquetes compartidos conservan sus propias condiciones.
 
 La tipografía Geist se sirve desde la propia aplicación. Su licencia SIL Open Font License está en [`docs/GEIST-LICENSE.txt`](docs/GEIST-LICENSE.txt).
+
+## Novedades de producto
+
+La vista editorial lee `src/features/product-updates/updates.json`. Mantiene separado el historial técnico de Git. Edita el JSON mediante una PR siguiendo la [skill de changelog](https://github.com/doscientos-es/skills/tree/main/skills/product-changelog); incluye solo notas verificadas para todos los usuarios. Las capturas aprobadas se guardan en `public/novedades/`. El estado de lectura es una preferencia local por usuario, sin datos de negocio.
+
+Valida el contenido con `node scripts/validate-product-updates.mjs src/features/product-updates/updates.json`.
